@@ -27,7 +27,7 @@ function App() {
 
     setProjects(prev => {
       return prev.map(project => {
-        if (project.title === projectToEdit.title) {
+        if (project.id === projectToEdit.id) {
           return { ...project, tasks: projectToEdit.tasks };
         }
         return project;

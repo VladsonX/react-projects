@@ -22,7 +22,7 @@ function Project({ project, handleUpdateProjectTasks }) {
       <div className="flex flex-col gap-4">
         <div className="flex justify-between min-w-4xl">
           <h1 className="text-5xl text-stone-900">{project.title}</h1>
-          <Button>Delete</Button>
+          <Button as="delete">Delete</Button>
         </div>
         <p className="text-stone-500">{project.date}</p>
         <p>{project.description}</p>
@@ -47,7 +47,7 @@ function Project({ project, handleUpdateProjectTasks }) {
                 key={task}
               >
                 <p className="flex items-center-safe">{task}</p>
-                <Button>Delete</Button>
+                <Button as="delete">Delete</Button>
               </li>
             ))}
           </ul>
