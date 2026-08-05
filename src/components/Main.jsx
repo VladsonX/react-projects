@@ -14,7 +14,7 @@ function Main({
   deleteProject,
 }) {
   return (
-    <main className="min-w-0 flex flex-col items-center font-comfortaa py-12 px-12">
+    <main className="animate-fadein min-w-0 flex flex-col items-center font-comfortaa py-18 px-24">
       {isCreatingProject && (
         <CreateProject saveProject={onSave} cancelCreateProject={onCancel} />
       )}

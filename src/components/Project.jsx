@@ -58,7 +58,7 @@ function Project({
         <form className="flex gap-2" action="">
           <input
             ref={newTask}
-            className="flex-1 bg-stone-300 rounded p-2 min-h-8 hover:outline-2 hover:outline-teal-700 duration-150 focus:outline-teal-700"
+            className="flex-1 bg-stone-300 rounded p-2 min-h-8 hover:outline-2 hover:outline-teal-700 duration-150"
             id="task"
             type="text"
           />
@@ -68,7 +68,7 @@ function Project({
           <ul className="flex flex-col gap-2">
             {tasks.map(task => (
               <li
-                className="min-h-12 min-w-full bg-stone-300 flex justify-between px-4 py-2 rounded hover:bg-stone-400 duration-150 hover:translate-x-1"
+                className="animate-fadein min-h-12 min-w-full bg-stone-300 flex justify-between px-4 py-2 rounded hover:bg-stone-400 duration-150 hover:translate-x-1"
                 key={task.id}
               >
                 <p className="flex items-center-safe truncate">{task.name}</p>

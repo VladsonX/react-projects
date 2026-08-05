@@ -21,7 +21,10 @@ function CreateProject({ cancelCreateProject, saveProject }) {
     cancelCreateProject();
   }
   return (
-    <form onSubmit={saveNewProject} className="flex flex-col gap-4 min-w-4xl">
+    <form
+      onSubmit={saveNewProject}
+      className="animate-fadein flex flex-col gap-4 min-w-4xl"
+    >
       <div className="flex gap-2 justify-end">
         {' '}
         <Button onClick={cancelCreateProject}>Cancel</Button>

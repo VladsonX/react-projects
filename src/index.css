@@ -4,4 +4,22 @@
 @theme {
   --font-comfortaa: 'Comfortaa', sans-serif;
   --font-roboto: 'Roboto', sans-serif;
+  --animate-fadein: fadein 0.5s ease-out;
+
+  @keyframes fadein {
+    0% {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    100% {
+      opacity: 100;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal-600;
+  }
 }

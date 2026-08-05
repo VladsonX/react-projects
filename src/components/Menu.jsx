@@ -9,14 +9,12 @@ function Menu({
   openedProject,
 }) {
   return (
-    <nav className="bg-stone-900 text-zinc-50 flex flex-col px-6 py-12 rounded-r-md min-h-screen gap-2">
+    <nav className="bg-stone-900 text-zinc-50 flex flex-col px-6 py-12 rounded-r-md min-h-screen gap-2 max-h-screen">
       <h2 className="font-comfortaa">Your projects</h2>
-      <ul className="flex flex-col gap-2 w-full">
-        <li className="flex w-full">
-          <Button as="menu" onClick={createProjectHandler}>
-            + Add project
-          </Button>
-        </li>
+      <Button as="menu" onClick={createProjectHandler}>
+        + Add project
+      </Button>
+      <ul className="flex flex-col gap-2 w-full overflow-y-auto">
         {projects &&
           projects.map(project => (
             <ProjectListItem
