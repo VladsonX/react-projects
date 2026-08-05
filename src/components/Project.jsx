@@ -55,14 +55,15 @@ function Project({
       <hr className="w-full mt-2 mb-8" />
       <div className="flex flex-col gap-4 w-full">
         <h2 className="text-2xl text-stone-700 mr-auto">Tasks</h2>
-        <form className="flex gap-2" action="">
+        <form onSubmit={addNewTask} className="flex gap-2" action="">
           <input
+            required
             ref={newTask}
             className="flex-1 bg-stone-300 rounded p-2 min-h-8 hover:outline-2 hover:outline-teal-700 duration-150"
             id="task"
             type="text"
           />
-          <Button onClick={addNewTask}>Add Task</Button>
+          <Button as="submit">Add Task</Button>
         </form>
         {tasks.length > 0 && (
           <ul className="flex flex-col gap-2">
