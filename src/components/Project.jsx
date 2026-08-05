@@ -1,12 +1,13 @@
 import { useRef, useState } from 'react';
+import { v4 as uuid } from 'uuid';
 import Button from './Button';
-function Project({ project, handleUpdateProjectTasks }) {
+function Project({ project, handleUpdateProjectTasks, deleteProjectTask }) {
   const tasks = project.tasks ?? [];
   const newTask = useRef();
 
   function addNewTask(e) {
     e.preventDefault();
-    const newTaskValue = newTask.current.value;
+    const newTaskValue = { name: newTask.current.value, id: uuid() };
     if (!newTask.current.value) return;
 
     const updatedTasks = [...tasks, newTaskValue];
@@ -17,6 +18,17 @@ function Project({ project, handleUpdateProjectTasks }) {
     newTask.current.value = '';
     newTask.current.focus();
   }
+
+  // function deleteTask(taskId) {
+  //   const updatedProject = { ...project };
+  //   const idx = updatedProject.tasks.findIndex(task => task.id === taskId);
+  //   updatedProject.tasks.splice(idx, 1);
+  //   handleUpdateProjectTasks(updatedProject);
+  // }
+
+  function deleteTask(taskId) {
+    deleteProjectTask(project.id, taskId);
+  }
   return (
     <>
       <div className="flex flex-col gap-4">
@@ -25,7 +37,7 @@ function Project({ project, handleUpdateProjectTasks }) {
           <Button as="delete">Delete</Button>
         </div>
         <p className="text-stone-500">{project.date}</p>
-        <p>{project.description}</p>
+        <pre>{project.description}</pre>
       </div>
       <hr className="min-w-4xl mt-2 mb-8" />
       <div className="flex flex-col gap-4 min-w-4xl">
@@ -44,10 +56,12 @@ function Project({ project, handleUpdateProjectTasks }) {
             {tasks.map(task => (
               <li
                 className="min-h-12 min-w-full bg-stone-300 flex justify-between px-4 py-2 rounded"
-                key={task}
+                key={task.id}
               >
-                <p className="flex items-center-safe">{task}</p>
-                <Button as="delete">Delete</Button>
+                <p className="flex items-center-safe">{task.name}</p>
+                <Button clickHandler={() => deleteTask(task.id)} as="delete">
+                  Delete
+                </Button>
               </li>
             ))}
           </ul>

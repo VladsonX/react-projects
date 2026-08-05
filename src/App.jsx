@@ -5,7 +5,11 @@ import { useState } from 'react';
 function App() {
   const [isCreatingProject, setIsCreatingProject] = useState(false);
   const [projects, setProjects] = useState([]);
-  const [openedProject, setOpenedProject] = useState(null);
+  const [openedProjectId, setOpenedProjectId] = useState(null);
+
+  const openedProject = projects.find(
+    project => project.id === openedProjectId,
+  );
 
   function createProjectHandler() {
     setIsCreatingProject(true);
@@ -20,10 +24,10 @@ function App() {
     });
   }
   function openProjectHandler(project) {
-    setOpenedProject(project);
+    setOpenedProjectId(project.id);
   }
   function updateProjectTasks(projectToEdit) {
-    setOpenedProject(projectToEdit);
+    setOpenedProjectId(projectToEdit.id);
 
     setProjects(prev => {
       return prev.map(project => {
@@ -35,6 +39,20 @@ function App() {
     });
   }
 
+  function deleteProjectTask(projectId, taskId) {
+    setProjects(prev =>
+      prev.map(project => {
+        return project.id !== projectId
+          ? project
+          : {
+              ...project,
+              tasks: project.tasks.filter(task => task.id !== taskId),
+            };
+      }),
+    );
+    setOpenedProjectId(projectId);
+  }
+
   return (
     <div className="grid grid-cols-[2fr_8fr]">
       <Menu
@@ -43,6 +61,7 @@ function App() {
         createProjectHandler={createProjectHandler}
       />
       <Main
+        deleteProjectTask={deleteProjectTask}
         updateProjectTasks={updateProjectTasks}
         openedProject={openedProject}
         projects={projects}

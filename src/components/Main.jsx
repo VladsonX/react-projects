@@ -3,6 +3,7 @@ import CreateProject from './CreateProject';
 import Project from './Project';
 
 function Main({
+  deleteProjectTask,
   isCreatingProject,
   openedProject,
   createProjectHandler,
@@ -21,6 +22,7 @@ function Main({
       )}
       {openedProject && !isCreatingProject && (
         <Project
+          deleteProjectTask={deleteProjectTask}
           handleUpdateProjectTasks={updateProjectTasks}
           project={openedProject}
         />
