@@ -5,7 +5,7 @@ function CreateNewProjectButton({
 }) {
   return (
     <button
-      className="rounded py-2 px-4 cursor-pointer duration-150 bg-stone-800 hover:bg-stone-900 text-zinc-50 w-full"
+      className="rounded py-2 px-4 cursor-pointer duration-150 bg-zinc-50 hover:bg-zinc-300 text-stone-900 w-full"
       onClick={clickHandler}
       {...props}
     >

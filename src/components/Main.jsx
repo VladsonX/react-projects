@@ -11,17 +11,20 @@ function Main({
   onSave,
   projects,
   updateProjectTasks,
+  deleteProject,
 }) {
   return (
     <main className="min-w-0 flex flex-col items-center font-comfortaa py-12 px-12">
       {isCreatingProject && (
         <CreateProject saveProject={onSave} cancelCreateProject={onCancel} />
       )}
-      {!projects.length && !isCreatingProject && (
+
+      {!openedProject && !isCreatingProject && (
         <MainPlaceholder createProjectHandler={createProjectHandler} />
       )}
       {openedProject && !isCreatingProject && (
         <Project
+          deleteProject={deleteProject}
           deleteProjectTask={deleteProjectTask}
           handleUpdateProjectTasks={updateProjectTasks}
           project={openedProject}

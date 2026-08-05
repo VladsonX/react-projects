@@ -3,17 +3,15 @@ import Menu from './components/Menu';
 import { useRef, useState } from 'react';
 import Modal from './components/Modal';
 import { v4 as uuid } from 'uuid';
-
+const testObj = {
+  title: 'React weather',
+  description:
+    'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fuga deserunt ullam iste esse est blanditiis cum vero, assumenda qui et, obcaecati aliquid deleniti ad, fugit id facere odio consequuntur soluta?',
+  date: '2024-12-12',
+  id: uuid(),
+  tasks: [{ name: 'Create a dashboard', id: uuid() }],
+};
 function App() {
-  const testObj = {
-    title: 'React weather',
-    description:
-      'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fuga deserunt ullam iste esse est blanditiis cum vero, assumenda qui et, obcaecati aliquid deleniti ad, fugit id facere odio consequuntur soluta?',
-    date: '2024-12-12',
-    id: uuid(),
-    tasks: [{ name: 'Create a dashboard', id: uuid() }],
-  };
-
   const [isCreatingProject, setIsCreatingProject] = useState(false);
   const [projects, setProjects] = useState([testObj]);
   const [openedProjectId, setOpenedProjectId] = useState(null);
@@ -85,6 +83,13 @@ function App() {
     });
     modalRef.current.showModal();
   }
+  function handleDeleteProject(projectId) {
+    setItemToDelete({
+      deleteType: 'project',
+      projectId: projectId,
+    });
+    modalRef.current.showModal();
+  }
 
   function handleCloseModal(e) {
     e.preventDefault();
@@ -92,13 +97,15 @@ function App() {
   }
 
   return (
-    <div className="grid grid-cols-[2fr_8fr]">
+    <div className="grid grid-cols-[2fr_8fr] focus:**:border-2 focus:**:border-teal-700 ">
       <Menu
+        openedProject={openedProject}
         openProjectHandler={openProjectHandler}
         projects={projects}
         createProjectHandler={createProjectHandler}
       />
       <Main
+        deleteProject={handleDeleteProject}
         deleteProjectTask={deleteProjectTask}
         updateProjectTasks={updateProjectTasks}
         openedProject={openedProject}
@@ -109,7 +116,7 @@ function App() {
         onSave={project => saveNewProject(project)}
       />
       <Modal
-        message="Are you sure to delete?"
+        message={`Are you sure to delete this ${itemToDelete ? itemToDelete.deleteType : ''}?`}
         ref={modalRef}
         onConfirm={handleDeleteItem}
         onClose={handleCloseModal}
