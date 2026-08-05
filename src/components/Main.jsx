@@ -13,7 +13,7 @@ function Main({
   updateProjectTasks,
 }) {
   return (
-    <main className="flex-4 flex flex-col items-center font-comfortaa py-12 px-6">
+    <main className="min-w-0 flex flex-col items-center font-comfortaa py-12 px-12">
       {isCreatingProject && (
         <CreateProject saveProject={onSave} cancelCreateProject={onCancel} />
       )}

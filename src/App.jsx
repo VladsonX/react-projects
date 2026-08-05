@@ -1,11 +1,25 @@
 import Main from './components/Main';
 import Menu from './components/Menu';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import Modal from './components/Modal';
+import { v4 as uuid } from 'uuid';
 
 function App() {
+  const testObj = {
+    title: 'React weather',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fuga deserunt ullam iste esse est blanditiis cum vero, assumenda qui et, obcaecati aliquid deleniti ad, fugit id facere odio consequuntur soluta?',
+    date: '2024-12-12',
+    id: uuid(),
+    tasks: [{ name: 'Create a dashboard', id: uuid() }],
+  };
+
   const [isCreatingProject, setIsCreatingProject] = useState(false);
-  const [projects, setProjects] = useState([]);
+  const [projects, setProjects] = useState([testObj]);
   const [openedProjectId, setOpenedProjectId] = useState(null);
+  const [itemToDelete, setItemToDelete] = useState(null);
+
+  const modalRef = useRef();
 
   const openedProject = projects.find(
     project => project.id === openedProjectId,
@@ -27,7 +41,7 @@ function App() {
     setOpenedProjectId(project.id);
   }
   function updateProjectTasks(projectToEdit) {
-    setOpenedProjectId(projectToEdit.id);
+    // setOpenedProjectId(projectToEdit.id);
 
     setProjects(prev => {
       return prev.map(project => {
@@ -39,18 +53,42 @@ function App() {
     });
   }
 
+  function handleDeleteItem(e) {
+    e.preventDefault();
+    if (itemToDelete.deleteType === 'task') {
+      setProjects(prev =>
+        prev.map(project => {
+          return project.id !== itemToDelete.projectId
+            ? project
+            : {
+                ...project,
+                tasks: project.tasks.filter(
+                  task => task.id !== itemToDelete.taskId,
+                ),
+              };
+        }),
+      );
+    }
+    if (itemToDelete.deleteType === 'project') {
+      setProjects(prev =>
+        prev.filter(project => project.id !== itemToDelete.projectId),
+      );
+    }
+    modalRef.current.close();
+  }
+
   function deleteProjectTask(projectId, taskId) {
-    setProjects(prev =>
-      prev.map(project => {
-        return project.id !== projectId
-          ? project
-          : {
-              ...project,
-              tasks: project.tasks.filter(task => task.id !== taskId),
-            };
-      }),
-    );
-    setOpenedProjectId(projectId);
+    setItemToDelete({
+      deleteType: 'task',
+      projectId: projectId,
+      taskId: taskId,
+    });
+    modalRef.current.showModal();
+  }
+
+  function handleCloseModal(e) {
+    e.preventDefault();
+    modalRef.current.close();
   }
 
   return (
@@ -69,7 +107,13 @@ function App() {
         isCreatingProject={isCreatingProject}
         createProjectHandler={createProjectHandler}
         onSave={project => saveNewProject(project)}
-      ></Main>
+      />
+      <Modal
+        message="Are you sure to delete?"
+        ref={modalRef}
+        onConfirm={handleDeleteItem}
+        onClose={handleCloseModal}
+      />
     </div>
   );
 }

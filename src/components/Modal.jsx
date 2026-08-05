@@ -1,0 +1,24 @@
+import Button from './Button';
+import { createPortal } from 'react-dom';
+
+function Modal({ onConfirm, onClose, message, ref }) {
+  return createPortal(
+    <dialog
+      className="rounded backdrop:bg-black/50 backdrop:backdrop-blur-md  m-auto "
+      ref={ref}
+    >
+      <div className="py-8 px-12 flex justify-center item-center flex-col gap-8">
+        <p>{message}</p>
+        <form className="flex justify-between" action="dialog">
+          <Button onClick={onClose}>Close</Button>
+          <Button as="delete" onClick={onConfirm}>
+            Delete
+          </Button>
+        </form>
+      </div>
+    </dialog>,
+    document.querySelector('#modal-root'),
+  );
+}
+
+export default Modal;

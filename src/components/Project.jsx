@@ -31,25 +31,27 @@ function Project({ project, handleUpdateProjectTasks, deleteProjectTask }) {
   }
   return (
     <>
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 w-full">
         <div className="flex justify-between min-w-4xl">
           <h1 className="text-5xl text-stone-900">{project.title}</h1>
           <Button as="delete">Delete</Button>
         </div>
         <p className="text-stone-500">{project.date}</p>
-        <pre>{project.description}</pre>
+        <pre className="whitespace-pre-wrap wrap-break-word text-stone-600">
+          {project.description}
+        </pre>
       </div>
-      <hr className="min-w-4xl mt-2 mb-8" />
-      <div className="flex flex-col gap-4 min-w-4xl">
+      <hr className="w-full mt-2 mb-8" />
+      <div className="flex flex-col gap-4 w-full">
         <h2 className="text-4xl text-stone-700 mr-auto">Tasks</h2>
         <form className="flex gap-2" action="">
           <input
             ref={newTask}
-            className="w-1/2 bg-stone-300 rounded p-2 min-h-8"
+            className="flex-1 bg-stone-300 rounded p-2 min-h-8"
             id="task"
             type="text"
           />
-          <Button clickHandler={addNewTask}>Add Task</Button>
+          <Button onClick={addNewTask}>Add Task</Button>
         </form>
         {tasks.length > 0 && (
           <ul className="flex flex-col gap-2">
@@ -59,7 +61,7 @@ function Project({ project, handleUpdateProjectTasks, deleteProjectTask }) {
                 key={task.id}
               >
                 <p className="flex items-center-safe">{task.name}</p>
-                <Button clickHandler={() => deleteTask(task.id)} as="delete">
+                <Button onClick={() => deleteTask(task.id)} as="delete">
                   Delete
                 </Button>
               </li>
