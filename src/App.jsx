@@ -1,9 +1,12 @@
 import Main from './components/Main';
-import Menu from './components/Sidebar';
+import Sidebar from './components/Sidebar';
 import { useRef, useState } from 'react';
 import Modal from './components/Modal';
 import { v4 as uuid } from 'uuid';
 import Project from './components/Project';
+import CreateProject from './components/CreateProject';
+import MainPlaceholder from './components/MainPlaceholder';
+import ProjectListItem from './components/ProjectListItem';
 // const testObj = {
 //   title: 'React weather',
 //   description:
@@ -23,15 +26,6 @@ function App() {
   const openedProject = projects.find(
     project => project.id === openedProjectId,
   );
-
-  // const content = (
-  //   <Project
-  //     deleteProject={deleteProject}
-  //     deleteProjectTask={deleteProjectTask}
-  //     handleUpdateProjectTasks={updateProjectTasks}
-  //     project={openedProject}
-  //   />
-  // );
 
   function createProjectHandler() {
     setIsCreatingProject(true);
@@ -108,24 +102,49 @@ function App() {
     modalRef.current.close();
   }
 
+  const content = (
+    <Project
+      deleteProject={handleDeleteProjectConfirmation}
+      deleteProjectTask={deleteProjectTask}
+      handleUpdateProjectTasks={updateProjectTasks}
+      project={openedProject}
+    />
+  );
+
+  const createProject = (
+    <CreateProject
+      saveProject={saveNewProject}
+      cancelCreateProject={cancelCreateProject}
+    />
+  );
+
+  const placeholder = (
+    <MainPlaceholder createProjectHandler={createProjectHandler} />
+  );
+
+  const projectsListItems =
+    projects &&
+    projects.map(project => (
+      <ProjectListItem
+        key={project.id}
+        openProject={openProjectHandler}
+        project={project}
+        active={openedProject && project.id === openedProject.id}
+      />
+    ));
+
   return (
     <div className="grid grid-cols-[2fr_8fr]">
-      <Menu
-        openedProject={openedProject}
-        openProjectHandler={openProjectHandler}
-        projects={projects}
+      <Sidebar
+        content={projectsListItems}
         createProjectHandler={createProjectHandler}
       />
       <Main
-        deleteProject={handleDeleteProjectConfirmation}
-        deleteProjectTask={deleteProjectTask}
-        updateProjectTasks={updateProjectTasks}
+        content={content}
+        createProject={createProject}
         openedProject={openedProject}
-        projects={projects}
-        onCancel={cancelCreateProject}
         isCreatingProject={isCreatingProject}
-        createProjectHandler={createProjectHandler}
-        onSave={project => saveNewProject(project)}
+        placeholder={placeholder}
       />
       <Modal
         message={`Are you sure to delete this ${itemToDelete ? itemToDelete.deleteType : ''}?`}
