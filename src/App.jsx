@@ -1,8 +1,9 @@
 import Main from './components/Main';
-import Menu from './components/Menu';
+import Menu from './components/Sidebar';
 import { useRef, useState } from 'react';
 import Modal from './components/Modal';
 import { v4 as uuid } from 'uuid';
+import Project from './components/Project';
 // const testObj = {
 //   title: 'React weather',
 //   description:
@@ -22,6 +23,15 @@ function App() {
   const openedProject = projects.find(
     project => project.id === openedProjectId,
   );
+
+  // const content = (
+  //   <Project
+  //     deleteProject={deleteProject}
+  //     deleteProjectTask={deleteProjectTask}
+  //     handleUpdateProjectTasks={updateProjectTasks}
+  //     project={openedProject}
+  //   />
+  // );
 
   function createProjectHandler() {
     setIsCreatingProject(true);
@@ -85,7 +95,7 @@ function App() {
     });
     modalRef.current.showModal();
   }
-  function handleDeleteProject(projectId) {
+  function handleDeleteProjectConfirmation(projectId) {
     setItemToDelete({
       deleteType: 'project',
       projectId: projectId,
@@ -107,7 +117,7 @@ function App() {
         createProjectHandler={createProjectHandler}
       />
       <Main
-        deleteProject={handleDeleteProject}
+        deleteProject={handleDeleteProjectConfirmation}
         deleteProjectTask={deleteProjectTask}
         updateProjectTasks={updateProjectTasks}
         openedProject={openedProject}
@@ -121,7 +131,7 @@ function App() {
         message={`Are you sure to delete this ${itemToDelete ? itemToDelete.deleteType : ''}?`}
         ref={modalRef}
         onConfirm={handleDeleteItem}
-        onClose={handleCloseModal}
+        onCancel={handleCloseModal}
       />
     </div>
   );

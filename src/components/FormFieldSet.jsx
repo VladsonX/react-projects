@@ -8,7 +8,6 @@ function FormFieldSet({ title, type, as = 'input', ref, required, autofocus }) {
         required={required}
         ref={ref}
         className={inputClasses}
-        type={type}
         id={title}
       />
     ) : (

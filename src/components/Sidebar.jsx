@@ -1,8 +1,7 @@
-import CreateNewProjectButton from './CreateNewProjectButton';
 import ProjectListItem from './ProjectListItem';
 import Button from './Button';
 
-function Menu({
+function Sidebar({
   createProjectHandler,
   projects,
   openProjectHandler,
@@ -29,4 +28,4 @@ function Menu({
   );
 }
 
-export default Menu;
+export default Sidebar;

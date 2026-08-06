@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { v4 as uuid } from 'uuid';
 
 function CreateProject({ cancelCreateProject, saveProject }) {
-  const [errorFields, setErrorFields] = useState(null);
+  // const [errorFields, setErrorFields] = useState(null); // TODO
   const formTitle = useRef();
   const formDescr = useRef();
   const formDate = useRef();

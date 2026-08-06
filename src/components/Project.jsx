@@ -24,13 +24,6 @@ function Project({
     newTask.current.focus();
   }
 
-  // function deleteTask(taskId) {
-  //   const updatedProject = { ...project };
-  //   const idx = updatedProject.tasks.findIndex(task => task.id === taskId);
-  //   updatedProject.tasks.splice(idx, 1);
-  //   handleUpdateProjectTasks(updatedProject);
-  // }
-
   function deleteTask(taskId) {
     deleteProjectTask(project.id, taskId);
   }
