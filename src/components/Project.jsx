@@ -69,6 +69,11 @@ function Project({
           />
           <Button as="submit">Add Task</Button>
         </form>
+        {tasks.length === 0 && (
+          <p className="md:text-base text-sm text-stone-500">
+            This project doesn't have any task yet.
+          </p>
+        )}
         {tasks.length > 0 && (
           <ul className="flex flex-col gap-2 overflow-y-auto flex-1">
             {tasks.map(task => (
