@@ -10,11 +10,13 @@ function Modal({ onConfirm, onCancel, message, ref }) {
     >
       <div className="py-8 px-12 flex justify-center item-center flex-col gap-8">
         <p>{message}</p>
-        <form className="flex justify-center gap-4">
+        <form className="flex justify-center gap-4" method="dialog">
           <Button onClick={onCancel}>Close</Button>
-          <Button as="delete" onClick={onConfirm}>
-            Delete
-          </Button>
+          {onConfirm && (
+            <Button as="delete" onClick={onConfirm}>
+              Delete
+            </Button>
+          )}
         </form>
       </div>
     </dialog>,
