@@ -1,24 +1,11 @@
-function FormFieldSet({ title, type, as = 'input', ref, required, autofocus }) {
-  let inputClasses = `min-w-8 bg-stone-300 rounded p-2 ${as === 'description' ? 'min-h-16' : 'min-h-8'}`;
+function FormFieldSet({ title, as = 'input', ...props }) {
+  let inputClasses = `text-sm md:text-base min-w-8 bg-stone-300 rounded p-2 ${as === 'description' ? 'min-h-16' : 'min-h-8'}`;
 
   const InputElement =
     as === 'description' ? (
-      <textarea
-        autoFocus={autofocus}
-        required={required}
-        ref={ref}
-        className={inputClasses}
-        id={title}
-      />
+      <textarea className={inputClasses} id={title} {...props} />
     ) : (
-      <input
-        autoFocus={autofocus}
-        required={required}
-        ref={ref}
-        className={inputClasses}
-        type={type}
-        id={title}
-      />
+      <input className={inputClasses} id={title} {...props} />
     );
   return (
     <fieldset className="flex flex-col gap-2">

@@ -4,7 +4,7 @@ function ProjectListItem({ project, openProject, active }) {
   classes += active ? ' bg-stone-800' : '';
 
   return (
-    <li className="flex w-full">
+    <li className="flex w-full text-sm md:text-base h-8 max-h-8 max-w-full text-ellipsis">
       <button onClick={() => openProject(project)} className={classes}>
         {project.title}
       </button>

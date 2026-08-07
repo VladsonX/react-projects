@@ -31,22 +31,33 @@ function Project({
   function deleteProjectHandler() {
     deleteProject(project.id);
   }
+
+  const formattedDate = new Date(project.date).toLocaleString(
+    navigator.language,
+    {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    },
+  );
   return (
-    <>
-      <div className="flex flex-col gap-4 w-full">
-        <div className="flex justify-between min-w-4xl">
-          <h1 className="text-5xl text-stone-900">{project.title}</h1>
+    <div className="max-h-full w-full">
+      <div className="flex flex-col md:gap-4 gap-2 w-full max-h-[30vh]">
+        <div className="flex justify-between">
+          <h1 className="text-2xl md:text-5xl max-h-1/2 text-stone-900 font-bold truncate">
+            {project.title}
+          </h1>
           <Button onClick={deleteProjectHandler} as="delete">
             Delete
           </Button>
         </div>
-        <p className="text-stone-500">{project.date}</p>
-        <pre className="whitespace-pre-wrap wrap-break-word text-stone-600">
+        <p className="text-sm md:text-stone-500">{formattedDate}</p>
+        <pre className="text-sm md:text-base whitespace-pre-wrap wrap-break-word text-stone-600 max-height-full overflow-y-auto">
           {project.description}
         </pre>
       </div>
-      <hr className="w-full mt-2 mb-8" />
-      <div className="flex flex-col gap-4 w-full">
+      <hr className="w-full mt-2 mb-8 " />
+      <div className="flex flex-col gap-4 w-full max-h-[70vh]">
         <h2 className="text-2xl text-stone-700 mr-auto">Tasks</h2>
         <form onSubmit={addNewTask} className="flex gap-2" action="">
           <input
@@ -59,10 +70,10 @@ function Project({
           <Button as="submit">Add Task</Button>
         </form>
         {tasks.length > 0 && (
-          <ul className="flex flex-col gap-2">
+          <ul className="flex flex-col gap-2 overflow-y-auto flex-1">
             {tasks.map(task => (
               <li
-                className="animate-fadein min-h-12 min-w-full bg-stone-300 flex justify-between px-4 py-2 rounded hover:bg-stone-400 duration-150 hover:translate-x-1"
+                className="animate-fadein w-full bg-stone-300 flex justify-between px-4 py-2 rounded hover:bg-stone-400 duration-150 hover:translate-x-1"
                 key={task.id}
               >
                 <p className="flex items-center-safe truncate">{task.name}</p>
@@ -74,7 +85,7 @@ function Project({
           </ul>
         )}
       </div>
-    </>
+    </div>
   );
 }
 

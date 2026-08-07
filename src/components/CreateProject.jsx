@@ -23,7 +23,7 @@ function CreateProject({ cancelCreateProject, saveProject }) {
   return (
     <form
       onSubmit={saveNewProject}
-      className="animate-fadein flex flex-col gap-4 min-w-4xl"
+      className="animate-fadein flex flex-col gap-4 w-full"
     >
       <div className="flex gap-2 justify-end">
         {' '}
@@ -32,7 +32,7 @@ function CreateProject({ cancelCreateProject, saveProject }) {
       </div>
 
       <FormFieldSet
-        autofocus={true}
+        autoFocus={true}
         required={true}
         ref={formTitle}
         title="title"
@@ -45,7 +45,12 @@ function CreateProject({ cancelCreateProject, saveProject }) {
         title="description"
         type="text"
       />
-      <FormFieldSet required={true} ref={formDate} title="date" type="date" />
+      <FormFieldSet
+        required={true}
+        ref={formDate}
+        title="due date"
+        type="date"
+      />
     </form>
   );
 }

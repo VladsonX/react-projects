@@ -134,7 +134,7 @@ function App() {
     ));
 
   return (
-    <div className="grid grid-cols-[2fr_8fr]">
+    <div className="grid md:grid-cols-[2fr_8fr]">
       <Sidebar
         content={projectsListItems}
         createProjectHandler={createProjectHandler}
