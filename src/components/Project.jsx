@@ -88,7 +88,7 @@ function Project({
             </p>
           )}
           {tasks.length > 0 && (
-            <ul className="flex flex-col gap-2 overflow-y-auto flex-1">
+            <ul className="flex flex-col gap-2 overflow-y-auto overflow-x-hidden flex-1">
               {tasks.map(task => (
                 <li
                   className="animate-fadein w-full bg-stone-300 flex justify-between px-4 py-2 rounded hover:bg-stone-400 duration-150 hover:translate-x-1"
