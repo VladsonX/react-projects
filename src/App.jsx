@@ -1,6 +1,6 @@
 import Main from './components/Main';
 import Sidebar from './components/Sidebar';
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import Modal from './components/Modal';
 import { v4 as uuid } from 'uuid';
 import Project from './components/Project';
@@ -16,13 +16,17 @@ import ProjectListItem from './components/ProjectListItem';
 //   tasks: [{ name: 'Create a dashboard', id: uuid() }],
 // };
 
-const loadedProjects = JSON.parse(localStorage.getItem('reactProjects'));
-
 function App() {
   const [isCreatingProject, setIsCreatingProject] = useState(false);
-  const [projects, setProjects] = useState(
-    loadedProjects ? loadedProjects : [],
-  );
+  const [projects, setProjects] = useState(() => {
+    try {
+      const stored = localStorage.getItem('reactProjects');
+      return stored ? JSON.parse(stored) : [];
+    } catch {
+      return [];
+    }
+  });
+
   const [openedProjectId, setOpenedProjectId] = useState(null);
   const [itemToDelete, setItemToDelete] = useState(null);
 
@@ -32,7 +36,9 @@ function App() {
     project => project.id === openedProjectId,
   );
 
-  localStorage.setItem('reactProjects', JSON.stringify(projects));
+  useEffect(() => {
+    localStorage.setItem('reactProjects', JSON.stringify(projects));
+  }, [projects]);
 
   function createProjectHandler() {
     setIsCreatingProject(true);
