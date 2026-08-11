@@ -12,7 +12,7 @@ function Sidebar({ createProjectHandler, content }) {
     toggleSidebar();
   }
 
-  const sidebarClasses = `min-w-0 fixed bottom-0 left-0 w-full h-screen bg-black/90 md:bg-stone-900 text-stone-50 flex flex-col px-6 py-12 rounded-r-md md:h-screen gap-2 md:relative duration-300 ${isMobileSidebarHidden ? 'translate-y-12/13' : 'translate-y-0'} md:translate-y-0`;
+  const sidebarClasses = `min-w-0 fixed bottom-0 left-0 w-full h-dvh bg-black/90 md:bg-stone-900 text-stone-50 flex flex-col px-6 py-12 rounded-r-md md:h-screen gap-2 md:relative duration-300 ${isMobileSidebarHidden ? 'translate-y-12/13' : 'translate-y-0'} md:translate-y-0`;
   return (
     <aside className={sidebarClasses}>
       <button
