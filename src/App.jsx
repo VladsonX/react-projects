@@ -15,9 +15,14 @@ import ProjectListItem from './components/ProjectListItem';
 //   id: uuid(),
 //   tasks: [{ name: 'Create a dashboard', id: uuid() }],
 // };
+
+const loadedProjects = JSON.parse(localStorage.getItem('reactProjects'));
+
 function App() {
   const [isCreatingProject, setIsCreatingProject] = useState(false);
-  const [projects, setProjects] = useState([]);
+  const [projects, setProjects] = useState(
+    loadedProjects ? loadedProjects : [],
+  );
   const [openedProjectId, setOpenedProjectId] = useState(null);
   const [itemToDelete, setItemToDelete] = useState(null);
 
@@ -26,6 +31,8 @@ function App() {
   const openedProject = projects.find(
     project => project.id === openedProjectId,
   );
+
+  localStorage.setItem('reactProjects', JSON.stringify(projects));
 
   function createProjectHandler() {
     setIsCreatingProject(true);
@@ -134,7 +141,7 @@ function App() {
     ));
 
   return (
-    <div className="grid grid-cols-[2fr_8fr]">
+    <div className="grid md:grid-cols-[2fr_8fr]">
       <Sidebar
         content={projectsListItems}
         createProjectHandler={createProjectHandler}
