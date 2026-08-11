@@ -9,7 +9,7 @@ A project and task management app for organizing multiple projects, each with it
 
 ## Live Preview
 
-[Demo](./demo/task-manager-demo.gif)
+![Demo](./demo/task-manager-demo.gif)
 
 [View the live application here](https://vlad-project-task-management.netlify.app) <!-- TODO: replace with your deployed link -->
 
