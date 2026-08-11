@@ -1,6 +1,6 @@
 # Project & Task Manager
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-View_Project-success?style=for-the-badge)](#) <!-- TODO: replace # with your deployed Vercel/Netlify link -->
+[![Live Demo](https://img.shields.io/badge/Live_Demo-View_Project-success?style=for-the-badge)](https://vlad-project-task-management.netlify.app)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](#)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](#)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](#)
@@ -9,10 +9,9 @@ A project and task management app for organizing multiple projects, each with it
 
 ## Live Preview
 
-<!-- TODO: add a screenshot or short GIF here once deployed, e.g.: -->
-<!-- ![Demo](./demo/preview.gif) -->
+[Demo](./demo/task-manager-demo.gif)
 
-[View the live application here](#) <!-- TODO: replace with your deployed link -->
+[View the live application here](https://vlad-project-task-management.netlify.app) <!-- TODO: replace with your deployed link -->
 
 ## Key Features
 
@@ -20,6 +19,7 @@ A project and task management app for organizing multiple projects, each with it
 - **Task management:** add and remove tasks within each project.
 - **Confirmation modal:** deleting a task or an entire project routes through a single, reusable confirmation dialog (built on the native `<dialog>` element, rendered via a React portal) rather than deleting immediately.
 - **Empty state:** a placeholder view guides the user to create their first project when none is selected.
+- **Persistence:** projects and tasks are saved to `localStorage`, so your data survives a page refresh.
 - **Responsive, accessible UI:** built with Tailwind CSS, including hover/focus states and `focus-visible` outlines for keyboard navigation.
 
 ## Tech Stack
@@ -49,6 +49,5 @@ npm run dev
 
 ## Roadmap
 
-- [ ] Persist projects/tasks to `localStorage` (or a small backend)
 - [ ] Unit tests for state-update logic (Jest)
 - [ ] Sync modal close state on native `Escape` dismissal
