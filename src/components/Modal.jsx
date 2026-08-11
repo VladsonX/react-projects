@@ -5,7 +5,7 @@ function Modal({ onConfirm, onCancel, message, ref }) {
   return createPortal(
     <dialog
       onClose={onCancel}
-      className="animate-fadein rounded backdrop:bg-black/50 backdrop:backdrop-blur-md  m-auto "
+      className="animate-fadein rounded backdrop:bg-black/50 backdrop:backdrop-blur-md backdrop:animate-fadein m-auto "
       ref={ref}
     >
       <div className="py-8 px-12 flex justify-center item-center flex-col gap-8">

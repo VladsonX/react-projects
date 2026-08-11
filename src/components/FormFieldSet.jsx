@@ -1,5 +1,5 @@
 function FormFieldSet({ title, as = 'input', ...props }) {
-  let inputClasses = `text-sm md:text-base min-w-8 bg-stone-300 rounded p-2 ${as === 'description' ? 'min-h-16' : 'min-h-8'}`;
+  let inputClasses = `duration-150 text-sm md:text-base min-w-8 bg-stone-300 rounded p-2 ${as === 'description' ? 'min-h-16' : 'min-h-8'}`;
 
   const InputElement =
     as === 'description' ? (

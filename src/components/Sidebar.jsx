@@ -36,7 +36,9 @@ function Sidebar({ createProjectHandler, content }) {
       <Button as="menu" onClick={() => addProjectHandler()}>
         + Add project
       </Button>
-      <ul className="flex flex-col gap-2 w-full overflow-y-auto">{content}</ul>
+      <ul className="flex flex-col gap-2 w-full overflow-y-auto mt-2">
+        {content}
+      </ul>
     </aside>
   );
 }
