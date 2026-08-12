@@ -10,10 +10,10 @@ function ProjectListItem({ project, openProject, active }) {
         onClick={() => openProject(project)}
         className={`${baseClasses} ${activeClasses}`}
       >
-        <span className="flex-9/10 truncate">{project.title}</span>
+        <span className="truncate">{project.title}</span>
         {project.tasks?.length > 0 && (
-          <div className="flex-1/10 w-3 h-3 flex items-center justify-center p-3 text-xs text-zinc-50 rounded-full bg-stone-700 aspect-square">
-            {project.tasks.length}
+          <div className="w-3 h-3 flex items-center justify-center p-3 text-xs text-zinc-50 rounded-full bg-stone-700 aspect-square">
+            {project.tasks.length > 99 ? '∞' : project.tasks.length}
           </div>
         )}
       </button>
